@@ -9,19 +9,19 @@ import UIKit
 
 class ViewController: UIViewController {
     
-    @IBOutlet weak var counterLabel: UILabel!
+    @IBOutlet private weak var counterLabel: UILabel!
     
-    @IBOutlet weak var minusBotton: UIButton!
+    @IBOutlet private weak var minusBotton: UIButton!
     
-    @IBOutlet weak var plusButton: UIButton!
+    @IBOutlet private weak var plusButton: UIButton!
     
-    @IBOutlet weak var restartButton: UIButton!
+    @IBOutlet private weak var restartButton: UIButton!
     
-    @IBOutlet weak var historyTextView: UITextView!
+    @IBOutlet private weak var historyTextView: UITextView!
     
-    var counterValue: Int = 0
+    private var counterValue: Int = 0
     
-    let dateFormatter: DateFormatter = {
+    private let dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "dd.MM.yyyy HH:mm:ss"
         return formatter
@@ -35,31 +35,6 @@ class ViewController: UIViewController {
         minusBotton.tintColor = .blue
     }
     
-    
-    @IBAction func didMinus(_ sender: UIButton) {
-        if counterValue > 0 {
-            counterValue -= 1
-            updateCounterLabel()
-            logAction(message: "Значение изменено на -1")
-        } else {
-            logAction(message: "Попытка уменьшить значение счетчика ниже 0")
-        }
-    }
-    
-    @IBAction func didPlus(_ sender: UIButton) {
-        counterValue += 1
-        updateCounterLabel()
-        logAction(message: "Значение изменено на +1")
-    }
-    
-    
-   
-    @IBAction func restartCounterValue(_ sender: UIButton) {
-        counterValue = 0
-        updateCounterLabel()
-        logAction(message: "Значение сброшено")
-    }
-    
     private func logAction(message: String) {
         let timestamp = dateFormatter.string(from: Date())
         let logEntry = "[\(timestamp)]: \(message)\n"
@@ -70,7 +45,7 @@ class ViewController: UIViewController {
         historyTextView.scrollRangeToVisible(bottom)
     }
     
-   private func updateCounterLabel() {
+    private func updateCounterLabel() {
         let prefixText = "Значение счётчика: \n"
         let counterText = "\(counterValue)"
         let fullText = prefixText + counterText
@@ -83,5 +58,30 @@ class ViewController: UIViewController {
         }
         counterLabel.attributedText = attribitedString
     }
+    
+    @IBAction private func didMinus(_ sender: UIButton) {
+        if counterValue > 0 {
+            counterValue -= 1
+            updateCounterLabel()
+            logAction(message: "Значение изменено на -1")
+        } else {
+            logAction(message: "Попытка уменьшить значение счетчика ниже 0")
+        }
+    }
+    
+    @IBAction private func didPlus(_ sender: UIButton) {
+        counterValue += 1
+        updateCounterLabel()
+        logAction(message: "Значение изменено на +1")
+    }
+    
+    @IBAction private func restartCounterValue(_ sender: UIButton) {
+        counterValue = 0
+        updateCounterLabel()
+        logAction(message: "Значение сброшено")
+    }
+    
+    
 }
+
 
